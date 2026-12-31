@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.example.suntime.R
 import com.example.suntime.util.WorldCity
@@ -33,6 +34,10 @@ class WorldClockAdapter(
     // 世界时钟不显示秒，避免视觉跳动；仅在主线程使用
     private val timeFmt = SimpleDateFormat("HH:mm", Locale.CHINA)
     private val localTz = TimeZone.getDefault()
+
+    /** 星标两态颜色，首次创建 ViewHolder 时解析，避免每次 bind 查资源。 */
+    private var starOn = 0
+    private var starOff = 0
 
     init {
         rebuild()
@@ -81,7 +86,18 @@ class WorldClockAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
         val v = LayoutInflater.from(parent.context).inflate(R.layout.item_world_clock, parent, false)
-        return VH(v)
+        val holder = VH(v)
+        // 收藏态用主色，未收藏用弱色：整列星标不再一片蓝，只有真正的常用城市被强调。
+        if (starOn == 0) {
+            starOn = ContextCompat.getColor(parent.context, R.color.primary)
+            starOff = ContextCompat.getColor(parent.context, R.color.text_tertiary)
+        }
+        // 整行可点：24dp 星标触控区太小，行内任一点按都能收藏 / 取消
+        v.setOnClickListener {
+            val pos = holder.bindingAdapterPosition
+            if (pos != RecyclerView.NO_POSITION && pos < visible.size) onToggleFavorite(visible[pos])
+        }
+        return holder
     }
 
     override fun getItemCount(): Int = visible.size
@@ -104,8 +120,9 @@ class WorldClockAdapter(
         val diffH = (cityOffset - localOffset) / 3600000f
         holder.tvOffset.text = if (diffH == 0f) "与本地相同" else "本地${if (diffH > 0) "+" else ""}$diffH 小时"
 
-        holder.tvStar.text = if (favorites.contains(city.zoneId)) "★" else "☆"
-        holder.tvStar.setOnClickListener { onToggleFavorite(city) }
+        val fav = favorites.contains(city.zoneId)
+        holder.tvStar.text = if (fav) "★" else "☆"
+        holder.tvStar.setTextColor(if (fav) starOn else starOff)
     }
 
     /** 将毫秒偏移格式化为 GMT+8 / GMT+5:30 / GMT-4 形式 */
@@ -115,6 +132,11 @@ class WorldClockAdapter(
         val absMin = kotlin.math.abs(totalMin)
         val h = absMin / 60
         val m = absMin % 60
-        return if (m == 0) "GMT$sign$h" else "GMT$sign$h:${"%02d".format(m)}"
+        return if (m == 0) {
+            "GMT$sign$h"
+        } else {
+            val mm = if (m < 10) "0$m" else "$m"
+            "GMT$sign$h:$mm"
+        }
     }
 }

@@ -4,6 +4,7 @@
     android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:gravity="center_vertical"
+    android:background="?attr/selectableItemBackground"
     android:minHeight="@dimen/row_min_height">
 
     <!-- 星标：比城市名小，不抢视觉 -->
@@ -13,7 +14,7 @@
         android:layout_height="@dimen/star_size"
         android:gravity="center"
         android:text="☆"
-        android:textSize="@dimen/text_caption"
+        android:textSize="16sp"
         android:textColor="@color/star" />
 
     <LinearLayout
@@ -61,6 +62,7 @@
             android:textColor="@color/text_primary"
             android:textSize="@dimen/text_body_lg"
             android:fontFamily="sans-serif-medium"
+            android:fontFeatureSettings="tnum"
             android:letterSpacing="-0.01" />
 
         <!-- 二级：与本地时差 -->
@@ -71,6 +73,7 @@
             android:layout_marginTop="2dp"
             android:includeFontPadding="false"
             android:textColor="@color/text_tertiary"
+            android:fontFeatureSettings="tnum"
             android:textSize="@dimen/text_tiny" />
     </LinearLayout>
 </LinearLayout>

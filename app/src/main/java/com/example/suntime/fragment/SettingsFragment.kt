@@ -4,8 +4,10 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.example.suntime.R
 import com.example.suntime.databinding.FragmentSettingsBinding
@@ -16,6 +18,9 @@ class SettingsFragment : Fragment() {
 
     private var _binding: FragmentSettingsBinding? = null
     private val binding get() = _binding!!
+
+    /** 当前主题模式，供分段栏渲染与去重使用。 */
+    private var themeMode = SettingsStore.THEME_SYSTEM
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -37,12 +42,12 @@ class SettingsFragment : Fragment() {
         binding.tvDeviceDensity.text = "scaleDensity：${String.format(java.util.Locale.CHINA, "%.2f", info.scaledDensity)}（文字随系统字号缩放）"
         binding.tvDeviceSizeClass.text = "窗口尺寸等级：${info.sizeClass.label}（宽 ${info.widthDp}dp）"
 
-        // 主题：根据已保存模式勾选对应单选
-        when (SettingsStore.getThemeMode(ctx)) {
-            SettingsStore.THEME_LIGHT -> binding.rbThemeLight.isChecked = true
-            SettingsStore.THEME_DARK -> binding.rbThemeDark.isChecked = true
-            else -> binding.rbThemeSystem.isChecked = true
-        }
+        // 主题：分段栏点选即生效，不再需要"保存"这一步
+        themeMode = SettingsStore.getThemeMode(ctx)
+        renderThemeChips()
+        binding.chipThemeSystem.setOnClickListener { chooseTheme(SettingsStore.THEME_SYSTEM) }
+        binding.chipThemeLight.setOnClickListener { chooseTheme(SettingsStore.THEME_LIGHT) }
+        binding.chipThemeDark.setOnClickListener { chooseTheme(SettingsStore.THEME_DARK) }
 
         // 回填已保存的 Key（原始用户输入，便于查看/修改）
         binding.etAmap.setText(SettingsStore.getRawAmapKey(ctx))
@@ -61,17 +66,34 @@ class SettingsFragment : Fragment() {
             SettingsStore.setTencentSk(ctx, tencentSk)
             SettingsStore.setBaiduKey(ctx, baidu)
 
-            val mode = when (binding.rgTheme.checkedRadioButtonId) {
-                R.id.rbThemeLight -> SettingsStore.THEME_LIGHT
-                R.id.rbThemeDark -> SettingsStore.THEME_DARK
-                else -> SettingsStore.THEME_SYSTEM
-            }
-            SettingsStore.setThemeMode(ctx, mode)
-
-            // 应用主题：若与当前不同会重建 Activity 使新主题立即生效
-            AppCompatDelegate.setDefaultNightMode(SettingsStore.toNightMode(mode))
-
             Toast.makeText(ctx, getString(R.string.settings_saved), Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    /** 切换主题：先落盘再应用，Activity 重建后分段栏仍是选中态。 */
+    private fun chooseTheme(mode: Int) {
+        if (mode == themeMode) return
+        themeMode = mode
+        SettingsStore.setThemeMode(requireContext(), mode)
+        renderThemeChips()
+        AppCompatDelegate.setDefaultNightMode(SettingsStore.toNightMode(mode))
+    }
+
+    private fun renderThemeChips() {
+        styleChip(binding.chipThemeSystem, themeMode == SettingsStore.THEME_SYSTEM)
+        styleChip(binding.chipThemeLight, themeMode == SettingsStore.THEME_LIGHT)
+        styleChip(binding.chipThemeDark, themeMode == SettingsStore.THEME_DARK)
+    }
+
+    /** 与日历"年 / 月 / 日"切换同一套选中样式，全局控件语言一致。 */
+    private fun styleChip(chip: TextView, selected: Boolean) {
+        val ctx = requireContext()
+        if (selected) {
+            chip.setBackgroundResource(R.drawable.bg_segment_sel)
+            chip.setTextColor(ContextCompat.getColor(ctx, R.color.on_primary))
+        } else {
+            chip.background = null
+            chip.setTextColor(ContextCompat.getColor(ctx, R.color.text_secondary))
         }
     }
 

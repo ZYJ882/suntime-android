@@ -45,6 +45,7 @@ object LunarCalendar {
     private val branches = arrayOf("子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥")
     private val animals = arrayOf("鼠", "牛", "虎", "兔", "龙", "蛇", "马", "羊", "猴", "鸡", "狗", "猪")
     private val zodiacCn = arrayOf("鼠", "牛", "虎", "兔", "龙", "蛇", "马", "羊", "猴", "鸡", "狗", "猪")
+    private val weekCn = arrayOf("日", "一", "二", "三", "四", "五", "六")
 
     private val solarTermNames = arrayOf(
         "小寒", "大寒", "立春", "雨水", "惊蛰", "春分", "清明", "谷雨", "立夏", "小满",
@@ -55,6 +56,13 @@ object LunarCalendar {
         0, 21208, 42467, 63836, 85337, 107014, 128867, 150921, 173149, 195551,
         218072, 240693, 263343, 285989, 308563, 331033, 353350, 375494, 397447, 419210,
         440795, 462224, 483532, 504758
+    )
+
+    /** 星座分界日与名称，提到常量避免每次换算都新建数组。 */
+    private val constellaEdges = intArrayOf(20, 19, 21, 20, 21, 22, 23, 23, 23, 24, 23, 22)
+    private val constellaNames = arrayOf(
+        "摩羯", "水瓶", "双鱼", "白羊", "金牛", "双子",
+        "巨蟹", "狮子", "处女", "天秤", "天蝎", "射手", "摩羯"
     )
 
     /**
@@ -209,10 +217,11 @@ object LunarCalendar {
 
         val gzDay = ganZhiDay(year, month, day)
 
-        val monthName = (if (isLeapMonth) "闰" else "") + monthCn[lunarMonth - 1]
-        val dayName = dayCn[lunarDay - 1]
+        // 极端日期下 lunarMonth/lunarDay 可能越界，钳制到合法范围避免崩溃
+        val monthName = (if (isLeapMonth) "闰" else "") + monthCn[(lunarMonth - 1).coerceIn(monthCn.indices)]
+        val dayName = dayCn[(lunarDay - 1).coerceIn(dayCn.indices)]
 
-        val weekday = arrayOf("日", "一", "二", "三", "四", "五", "六")[obj.get(Calendar.DAY_OF_WEEK) - 1]
+        val weekday = weekCn[obj.get(Calendar.DAY_OF_WEEK) - 1]
         val constellation = getConstellation(month, day)
         val term = getSolarTerm(year, month, day)
 
@@ -224,13 +233,9 @@ object LunarCalendar {
     }
 
     fun getConstellation(month: Int, day: Int): String {
-        val edges = intArrayOf(20, 19, 21, 20, 21, 22, 23, 23, 23, 24, 23, 22)
-        val names = arrayOf(
-            "摩羯", "水瓶", "双鱼", "白羊", "金牛", "双子",
-            "巨蟹", "狮子", "处女", "天秤", "天蝎", "射手", "摩羯"
-        )
-        val idx = if (day < edges[month - 1]) month - 1 else month
-        return names[idx] + "座"
+        if (month !in 1..12) return ""
+        val idx = if (day < constellaEdges[month - 1]) month - 1 else month
+        return constellaNames[idx] + "座"
     }
 
     // 农历字符串，如 "农历 闰二月初五"

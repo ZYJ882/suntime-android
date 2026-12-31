@@ -18,13 +18,14 @@
         android:maxWidth="@dimen/content_max_width"
         android:layout_gravity="center_horizontal">
 
-        <!-- ============ 本地时间（视觉核心）============ -->
+        <!-- ============ 本地时间（主视觉卡）============ -->
         <LinearLayout
+            android:id="@+id/heroCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_hero"
             android:orientation="vertical"
-            android:paddingTop="@dimen/space_16"
-            android:paddingBottom="@dimen/space_16">
+            android:padding="@dimen/hero_padding">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -52,44 +53,58 @@
                     app:tint="@color/text_secondary" />
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/tvLocalTime"
+            <!-- 时分是主角，秒降一级并与时分共享基线：读数不抖、层级清楚 -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_4"
-                android:includeFontPadding="false"
-                android:text="00:00:00"
-                android:textColor="@color/text_primary"
-                android:textSize="@dimen/text_display"
-                android:fontFamily="sans-serif-light"
-                android:letterSpacing="-0.02" />
+                android:baselineAligned="true"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvLocalTime"
+                    style="@style/Text.Suntime.Display"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="00:00" />
+
+                <TextView
+                    android:id="@+id/tvLocalSec"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="2dp"
+                    android:fontFamily="sans-serif-light"
+                    android:fontFeatureSettings="tnum"
+                    android:includeFontPadding="false"
+                    android:text=":00"
+                    android:textColor="@color/text_tertiary"
+                    android:textSize="@dimen/text_seconds" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvLocalDate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_8"
+                android:layout_marginTop="@dimen/space_12"
+                android:letterSpacing="0.01"
                 android:textColor="@color/text_secondary"
-                android:textSize="@dimen/text_body" />
+                android:textSize="@dimen/text_body_sm" />
         </LinearLayout>
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/divider" />
-
-        <!-- ============ 世界时钟（轻量列表）============ -->
+        <!-- ============ 世界时钟 ============ -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_12"
+            android:background="@drawable/bg_group"
             android:orientation="vertical"
-            android:paddingTop="@dimen/space_16">
+            android:padding="@dimen/space_16">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
                 <TextView
                     android:layout_width="0dp"
@@ -105,7 +120,7 @@
                     style="@style/Text.Suntime.Sub" />
             </LinearLayout>
 
-            <!-- 轻量搜索框：48dp 高 / 16dp 圆角，压低视觉重量 -->
+            <!-- 搜索框：凹槽色、无描边，比卡片底再深一级 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/search_height"
@@ -152,16 +167,16 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_8"
-                android:text="★ 常用城市（已保存），点击星标可切换"
+                android:text="★ 常用城市（已保存），点按城市可切换"
                 style="@style/Text.Suntime.Sub"
                 android:textColor="@color/text_tertiary" />
         </LinearLayout>
 
-        <!-- ============ 时间计算（轻量分组）============ -->
+        <!-- ============ 时间计算 ============ -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_24"
+            android:layout_marginTop="@dimen/space_12"
             android:background="@drawable/bg_group"
             android:orientation="vertical"
             android:padding="@dimen/space_16">
@@ -274,12 +289,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_12"
+                style="@style/Text.Suntime.Tabular"
                 android:textColor="@color/primary"
                 android:textSize="@dimen/text_body"
-                android:lineSpacingExtra="2dp" />
+                android:lineSpacingExtra="3dp" />
         </LinearLayout>
 
-        <!-- ============ 日期差值（轻量分组）============ -->
+        <!-- ============ 日期差值 ============ -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -323,6 +339,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_12"
+                style="@style/Text.Suntime.Tabular"
                 android:textColor="@color/primary"
                 android:textSize="@dimen/text_body" />
         </LinearLayout>

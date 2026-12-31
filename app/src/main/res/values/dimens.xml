@@ -10,7 +10,7 @@
     <dimen name="space_32">32dp</dimen>
 
     <!-- ===== 层级化圆角 ===== -->
-    <dimen name="radius_container">24dp</dimen>   <!-- 大容器 -->
+    <dimen name="radius_container">24dp</dimen>   <!-- 大容器 / 主视觉卡 -->
     <dimen name="radius_card">20dp</dimen>        <!-- 普通卡片 / 分组 -->
     <dimen name="radius_search">16dp</dimen>      <!-- 搜索框 -->
     <dimen name="radius_button">14dp</dimen>      <!-- 按钮 -->
@@ -18,7 +18,7 @@
 
     <!-- 页面统一水平边距 -->
     <dimen name="page_padding_h">16dp</dimen>
-    <dimen name="page_padding_top">8dp</dimen>
+    <dimen name="page_padding_top">12dp</dimen>
 
     <!-- ===== 内容最大宽度（响应式限宽，避免平板拉伸）=====
          手机 = 10000dp（不限制，等效满宽）；
@@ -26,8 +26,10 @@
     <dimen name="content_max_width">10000dp</dimen>
 
     <!-- ===== 字阶（统一三页，消除散落 sp）===== -->
-    <dimen name="text_display">56sp</dimen>     <!-- 主视觉大数字 / 本地时间 -->
-    <dimen name="text_reading">40sp</dimen>     <!-- 指南针核心读数 -->
+    <dimen name="text_display">62sp</dimen>     <!-- 主视觉大数字 / 本地时分 -->
+    <dimen name="text_seconds">24sp</dimen>     <!-- 秒：主数字的降级层级 -->
+    <dimen name="text_day_huge">64sp</dimen>    <!-- 日历选中日大数字 -->
+    <dimen name="text_reading">44sp</dimen>     <!-- 指南针核心读数 -->
     <dimen name="text_title">20sp</dimen>       <!-- 页面标题（月份） -->
     <dimen name="text_subtitle">17sp</dimen>    <!-- 次级标题：公历全称 -->
     <dimen name="text_value">18sp</dimen>       <!-- 强调数值：经纬度 -->
@@ -39,7 +41,7 @@
     <dimen name="text_tiny">11sp</dimen>        <!-- 列表二级：国家·GMT / 时差 -->
     <dimen name="text_week">10sp</dimen>        <!-- 日历农历角标 -->
     <!-- 样式基准（供 Text.* 复用） -->
-    <dimen name="text_section">14sp</dimen>     <!-- 眉标：本地时间 / 当前位置 -->
+    <dimen name="text_section">13sp</dimen>     <!-- 眉标：本地时间 / 当前位置 -->
     <dimen name="text_item_title">16sp</dimen>  <!-- 卡片标题基准 -->
     <dimen name="text_item_sub">12sp</dimen>    <!-- 次级正文基准 -->
 
@@ -49,14 +51,15 @@
     <dimen name="input_height">44dp</dimen>
     <dimen name="button_height">44dp</dimen>
     <dimen name="compass_size">272dp</dimen>
-    <dimen name="calendar_cell_height">48dp</dimen>
-    <dimen name="calendar_dot">40dp</dimen>
+    <dimen name="calendar_cell_height">52dp</dimen>
+    <dimen name="calendar_dot">42dp</dimen>
     <dimen name="icon_button_size">40dp</dimen>
-    <dimen name="row_min_height">52dp</dimen>
+    <dimen name="row_min_height">56dp</dimen>
     <dimen name="chip_height">36dp</dimen>
     <dimen name="icon_search">18dp</dimen>
     <dimen name="star_size">24dp</dimen>
     <dimen name="button_min_width">72dp</dimen>
+    <dimen name="hero_padding">20dp</dimen>
 
     <!-- 兼容旧引用 -->
     <dimen name="space_xs">4dp</dimen>

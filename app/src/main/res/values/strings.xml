@@ -10,6 +10,8 @@
     <string name="clock_timer">计时器</string>
     <string name="clock_stopwatch">秒表</string>
     <string name="back">返回</string>
+    <string name="back_exit_hint">再按一次退出</string>
+    <string name="time_calc_input_hint">请先填写天 / 时 / 分增量</string>
 
     <!-- 计时器 -->
     <string name="timer_title">计时器</string>
@@ -30,7 +32,10 @@
     <string name="stopwatch_pause">暂停</string>
     <string name="stopwatch_resume">继续</string>
     <string name="stopwatch_reset">重置</string>
+    <string name="stopwatch_lap">计次</string>
     <string name="stopwatch_hint">精确到 0.01 秒</string>
+    <string name="stopwatch_lap_empty">开始计时后，点「计次」可记录分段</string>
+    <string name="stopwatch_lap_row">第 %1$d 次　%2$s　+%3$s</string>
 
     <!-- 设置页 -->
     <string name="settings_theme">主题</string>

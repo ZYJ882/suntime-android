@@ -2,7 +2,9 @@ package com.example.suntime.fragment
 
 import android.app.DatePickerDialog
 import android.os.Bundle
+import android.view.GestureDetector
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
@@ -22,6 +24,7 @@ import com.example.suntime.util.DateCalc
 import com.example.suntime.util.LunarCalendar
 import com.example.suntime.util.Motion
 import java.util.Calendar
+import kotlin.math.abs
 
 class CalendarFragment : Fragment() {
 
@@ -49,6 +52,9 @@ class CalendarFragment : Fragment() {
     private var dateC: Triple<Int, Int, Int>? = null
     private var dateD: Triple<Int, Int, Int>? = null
 
+    /** 月视图左右滑动切月（Material 日历的标准手势）。 */
+    private lateinit var swipeDetector: GestureDetector
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentCalendarBinding.inflate(inflater, container, false)
         return binding.root
@@ -69,12 +75,29 @@ class CalendarFragment : Fragment() {
 
         dayAdapter = CalendarDayAdapter(requireContext(), mutableListOf()) { cell ->
             selYear = cell.year; selMonth = cell.month; selDay = cell.day
+            // 点到上/下月的补位日期时自动切到那个月，避免选中态"看不见"
+            if (!cell.inMonth) { curYear = cell.year; curMonth = cell.month }
             renderMonth()
             updateDetail()
         }
         binding.rvCalendar.layoutManager = GridLayoutManager(requireContext(), 7)
         binding.rvCalendar.adapter = dayAdapter
         binding.rvCalendar.itemAnimator = null
+
+        // 左右滑动切月：监听返回 false，把事件继续交给 RecyclerView，日期点击不受影响
+        swipeDetector = GestureDetector(requireContext(), object : GestureDetector.SimpleOnGestureListener() {
+            override fun onDown(e: MotionEvent) = true
+            override fun onFling(e1: MotionEvent?, e2: MotionEvent, vx: Float, vy: Float): Boolean {
+                if (viewMode != CalView.MONTH || e1 == null) return false
+                if (abs(vx) < 600 || abs(vx) < abs(vy)) return false
+                addMonth(if (vx < 0) 1 else -1)
+                return true
+            }
+        })
+        binding.rvCalendar.setOnTouchListener { _, event ->
+            swipeDetector.onTouchEvent(event)
+            false
+        }
 
         binding.btnPrevMonth.setOnClickListener { addMonth(-1) }
         binding.btnNextMonth.setOnClickListener { addMonth(1) }
@@ -93,7 +116,12 @@ class CalendarFragment : Fragment() {
                 val y = m.groupValues[1].toInt()
                 val mo = m.groupValues[2].toInt()
                 val d = m.groupValues[3].toInt()
-                if (mo in 1..12 && d in 1..31) {
+                // Calendar 默认宽松模式会把 2 月 30 日悄悄滚成 3 月 2 日，这里关闭宽松校验
+                val valid = mo in 1..12 && try {
+                    Calendar.getInstance().apply { isLenient = false; clear(); set(y, mo - 1, d) }
+                    true
+                } catch (_: IllegalArgumentException) { false }
+                if (valid) {
                     curYear = y; curMonth = mo; selYear = y; selMonth = mo; selDay = d
                     renderMonth(); updateDetail()
                 } else Toast.makeText(requireContext(), "日期不合法", Toast.LENGTH_SHORT).show()
@@ -329,7 +357,8 @@ class CalendarFragment : Fragment() {
         binding.tvGregorian.text = String.format("%d年%d月%d日", selYear, selMonth, selDay)
 
         // 次信息：农历 · 星期（合并为一行，避免过宽）；节气用品牌蓝突出
-        val base = "农历${l.monthCn}月${l.dayCn} · 星期${l.weekday}"
+        // l.weekday 已含「星期」前缀（如「星期一」），不可再重复拼接
+        val base = "农历${l.monthCn}月${l.dayCn} · ${l.weekday}"
         if (l.term != null) {
             val full = "$base · ${l.term}"
             val sp = SpannableString(full)
@@ -358,7 +387,11 @@ class CalendarFragment : Fragment() {
         val (y1, m1, d1) = dateC!!
         val (y2, m2, d2) = dateD!!
         val diff = DateCalc.diffDays(y1, m1, d1, y2, m2, d2)
-        binding.tvDiff2.text = "相差 ${kotlin.math.abs(diff)} 天（${if (diff >= 0) "D 晚于 C" else "C 晚于 D"}）"
+        binding.tvDiff2.text = when {
+            diff == 0L -> "同一天"
+            diff > 0L -> "相差 ${diff} 天（D 晚于 C）"
+            else -> "相差 ${-diff} 天（C 晚于 D）"
+        }
     }
 
     override fun onDestroyView() {

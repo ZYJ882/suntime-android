@@ -255,12 +255,15 @@ class CompassFragment : Fragment(), SensorEventListener, LocationListener {
         binding.tvHeading.text = String.format(Locale.CHINA, "%.0f°", trueAzimuth)
 
         val idx = (((trueAzimuth + 22.5f) % 360f) / 45f).toInt() % 8
-        val hint = if (magAccuracy <= SensorManager.SENSOR_STATUS_ACCURACY_LOW) " · 需校准" else ""
-        val dirText = "${dirs[idx]}  ${dirsEn[idx]}$hint"
+        val dirText = "${dirs[idx]}  ${dirsEn[idx]}"
         if (dirText != lastDirText) {
             lastDirText = dirText
             binding.tvHeadingDir.text = dirText
         }
+
+        // 低精度时给一条独立、可读的校准引导，而不是塞进方位文字里挤成一串
+        val wantTip = if (magAccuracy <= SensorManager.SENSOR_STATUS_ACCURACY_LOW) View.VISIBLE else View.GONE
+        if (binding.tvCalibTip.visibility != wantTip) binding.tvCalibTip.visibility = wantTip
     }
 
     private fun shortestDelta(a: Float, b: Float): Float {

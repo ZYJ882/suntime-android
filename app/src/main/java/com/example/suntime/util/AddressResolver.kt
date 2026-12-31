@@ -80,7 +80,7 @@ object AddressResolver {
         conn.connectTimeout = 8000
         conn.readTimeout = 8000
         conn.requestMethod = "GET"
-        conn.setRequestProperty("User-Agent", "Suntime/1.6")
+        conn.setRequestProperty("User-Agent", "Suntime-Android")
         val code = conn.responseCode
         val body = if (code == 200) conn.inputStream.bufferedReader().use { it.readText() } else null
         conn.disconnect()

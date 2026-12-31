@@ -6,19 +6,22 @@
     <color name="primary_container">#1E3A5F</color>
     <color name="on_primary_container">#CFE4FA</color>
 
-    <!-- ===== 背景 / 表面（深色模式）===== -->
+    <!-- ===== 三层表面体系（深色）=====
+         bg #14161A → surface #1C1F24 → surface_card #23272E，
+         卡片比背景亮一级，才看得出"浮起"。 -->
     <color name="bg">#14161A</color>
     <color name="surface">#1C1F24</color>
-    <color name="surface_variant">#24282E</color>
+    <color name="surface_card">#23272E</color>
+    <color name="surface_variant">#2A2F36</color>
 
     <!-- ===== 文字 ===== -->
-    <color name="text_primary">#E6E8EB</color>
-    <color name="text_secondary">#A4A9B0</color>
-    <color name="text_tertiary">#7C8188</color>
+    <color name="text_primary">#E8EAED</color>
+    <color name="text_secondary">#A8AEB6</color>
+    <color name="text_tertiary">#80868E</color>
 
     <!-- ===== 线条 ===== -->
-    <color name="divider">#2C3037</color>
-    <color name="outline">#3A3F46</color>
+    <color name="divider">#2E333A</color>
+    <color name="outline">#3C424A</color>
 
     <!-- ===== 功能色 =====
          品牌蓝统一承担强调 / 可点击 / 当前态 / 节气；
@@ -27,6 +30,8 @@
 
     <!-- ===== 指南针表盘（深色）===== -->
     <color name="compass_dial">#1C1F24</color>
+    <color name="compass_dial_center">#262B32</color>
+    <color name="compass_dial_edge">#171A1F</color>
     <color name="compass_ring">#333840</color>
     <color name="compass_tick">#4A5058</color>
     <color name="compass_tick_major">#6E747C</color>
@@ -36,4 +41,5 @@
     <color name="compass_needle_s">#7FB2E8</color>
     <color name="compass_center">#1C1F24</color>
     <color name="compass_center_ring">#7FB2E8</color>
+    <color name="compass_shadow">#33000000</color>
 </resources>

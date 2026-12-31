@@ -3,8 +3,11 @@ package com.example.suntime.view
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.RadialGradient
+import android.graphics.Shader
 import android.graphics.Typeface
 import android.util.AttributeSet
 import android.view.View
@@ -46,6 +49,9 @@ class CompassView @JvmOverloads constructor(
     private fun dp(v: Float): Float = v * density
 
     private val cDial = ContextCompat.getColor(context, R.color.compass_dial)
+    private val cDialCenter = ContextCompat.getColor(context, R.color.compass_dial_center)
+    private val cDialEdge = ContextCompat.getColor(context, R.color.compass_dial_edge)
+    private val cShadow = ContextCompat.getColor(context, R.color.compass_shadow)
     private val cRing = ContextCompat.getColor(context, R.color.compass_ring)
     private val cTick = ContextCompat.getColor(context, R.color.compass_tick)
     private val cTickMajor = ContextCompat.getColor(context, R.color.compass_tick_major)
@@ -97,7 +103,7 @@ class CompassView @JvmOverloads constructor(
 
         recycleDial()
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-        drawDial(Canvas(bmp), w / 2f, h / 2f, min(w, h) / 2f - dp(2f))
+        drawDial(Canvas(bmp), w / 2f, h / 2f, min(w, h) / 2f - dp(8f))
         dial = bmp
         dialW = w
         dialH = h
@@ -108,7 +114,8 @@ class CompassView @JvmOverloads constructor(
         super.onDraw(canvas)
         val cx = width / 2f
         val cy = height / 2f
-        val r = min(width, height) / 2f - dp(2f)
+        // 四周留 8dp 给投影，避免被位图边界裁掉
+        val r = min(width, height) / 2f - dp(8f)
         if (r <= dp(8f)) return
 
         // 静态表盘整体反向旋转：N 始终指向真北
@@ -151,12 +158,29 @@ class CompassView @JvmOverloads constructor(
         canvas.drawCircle(cx, cy, centerR, paint)
     }
 
-    /** 绘制一次静态表盘：底色 + 圆环 + 刻度 + 度数 + 方位文字 + 北向三角。 */
+    /** 绘制一次静态表盘：投影 + 盘面 + 圆环 + 刻度 + 度数 + 方位文字 + 北向三角。 */
     private fun drawDial(canvas: Canvas, cx: Float, cy: Float, r: Float) {
-        // 1. 表盘底色
+        // 0. 柔和投影：圆形径向渐变收边，比 1dp 硬描边更有「实体表盘」的厚度
+        val shadowR = r + dp(7f)
         paint.style = Paint.Style.FILL
-        paint.color = cDial
+        paint.shader = RadialGradient(
+            cx, cy, shadowR,
+            intArrayOf(Color.TRANSPARENT, Color.TRANSPARENT, cShadow),
+            floatArrayOf(0f, r / shadowR, 1f),
+            Shader.TileMode.CLAMP
+        )
+        canvas.drawCircle(cx, cy, shadowR, paint)
+        paint.shader = null
+
+        // 1. 盘面：光源在上方，中心略亮、边缘略暗，做出玻璃盘面的体积感
+        paint.shader = RadialGradient(
+            cx, cy - r * 0.35f, r * 1.35f,
+            intArrayOf(cDialCenter, cDial, cDialEdge),
+            floatArrayOf(0f, 0.55f, 1f),
+            Shader.TileMode.CLAMP
+        )
         canvas.drawCircle(cx, cy, r, paint)
+        paint.shader = null
 
         // 2. 外圈细环 + 内侧淡环
         paint.style = Paint.Style.STROKE

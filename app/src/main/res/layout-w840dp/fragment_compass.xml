@@ -57,29 +57,41 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_4"
+                    android:letterSpacing="0.04"
                     android:text="北 N"
                     android:textColor="@color/text_secondary"
                     android:textSize="@dimen/text_body_sm" />
+
+                <!-- 低精度时的独立校准提示（与手机布局同一 id，ViewBinding 才能命中） -->
+                <TextView
+                    android:id="@+id/tvCalibTip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:background="@drawable/bg_search"
+                    android:paddingStart="@dimen/space_12"
+                    android:paddingEnd="@dimen/space_12"
+                    android:paddingTop="@dimen/space_4"
+                    android:paddingBottom="@dimen/space_4"
+                    android:text="传感器精度低 · 请在空中画 8 字校准"
+                    android:textColor="@color/primary"
+                    android:textSize="@dimen/text_caption"
+                    android:visibility="gone" />
             </LinearLayout>
 
-            <!-- 右：当前位置读数 -->
+            <!-- 右：当前位置读数（卡片） -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginStart="@dimen/space_16"
-                android:orientation="vertical">
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginTop="@dimen/space_24"
-                    android:background="@color/divider" />
+                android:background="@drawable/bg_group"
+                android:orientation="vertical"
+                android:padding="@dimen/space_16">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_16"
                     android:text="当前位置"
                     style="@style/Text.Suntime.Section" />
 

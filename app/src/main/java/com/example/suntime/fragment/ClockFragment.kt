@@ -22,6 +22,7 @@ import com.example.suntime.adapter.WorldClockAdapter
 import com.example.suntime.databinding.FragmentClockBinding
 import com.example.suntime.util.CityData
 import com.example.suntime.util.DateCalc
+import com.example.suntime.util.Motion
 import com.example.suntime.util.WindowSize
 import com.example.suntime.util.WindowSizeClass
 import com.example.suntime.view.LightDividerDecoration
@@ -50,6 +51,9 @@ class ClockFragment : Fragment() {
     /** 日期文案变化很慢（每天一次），缓存后避免每秒 setText 触发布局。 */
     private var lastDateText = ""
 
+    /** 上一次渲染的「时:分」；秒变化不重设大字号文字，省掉每秒一次大字测量。 */
+    private var lastMinuteKey = -1
+
     private var dateA: Triple<Int, Int, Int>? = null
     private var dateB: Triple<Int, Int, Int>? = null
 
@@ -70,6 +74,7 @@ class ClockFragment : Fragment() {
             else favZones.add(city.zoneId)
             sp.edit().putStringSet("zones", favZones).apply()
             adapter.setFavorites(favZones)
+            updateWorldHint()
         }
         // 世界时钟列数随窗口尺寸等级自适应：紧凑 1 列 / 中等 2 列 / 展开 3 列
         val worldSpan = when (WindowSize.classify(requireContext())) {
@@ -87,7 +92,10 @@ class ClockFragment : Fragment() {
         binding.etCitySearch.addTextChangedListener { text ->
             pendingSearch?.let { searchHandler.removeCallbacks(it) }
             val keyword = text?.toString() ?: ""
-            val runnable = Runnable { adapter.setKeyword(keyword) }
+            val runnable = Runnable {
+                adapter.setKeyword(keyword)
+                updateWorldHint()
+            }
             pendingSearch = runnable
             searchHandler.postDelayed(runnable, 120L)
         }
@@ -95,6 +103,20 @@ class ClockFragment : Fragment() {
         tick = Runnable {
             updateTimeNow()
             scheduleNextTick()
+        }
+
+        updateWorldHint()
+
+        // 首次进入时主视觉卡轻微上浮淡入，给出「页面已就绪」的确认感；
+        // 重建（换主题/旋屏）时不做，避免重复动画。
+        if (savedInstanceState == null && Motion.animationsEnabled(requireContext())) {
+            binding.heroCard.alpha = 0f
+            binding.heroCard.translationY = 8f * resources.displayMetrics.density
+            binding.heroCard.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setDuration(220L)
+                .start()
         }
 
         // 基准时间选择
@@ -157,11 +179,17 @@ class ClockFragment : Fragment() {
 
     private fun updateTimeNow() {
         val now = Calendar.getInstance()
-        val time = String.format(
-            Locale.CHINA, "%02d:%02d:%02d",
-            now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE), now.get(Calendar.SECOND)
-        )
-        binding.tvLocalTime.text = time
+
+        // 主数字只在分钟变化时重设：大字号文字的测量/绘制成本最高，
+        // 每秒刷新只动右侧小号的秒，读数视觉上也更稳。
+        val hh = now.get(Calendar.HOUR_OF_DAY)
+        val mm = now.get(Calendar.MINUTE)
+        val minuteKey = hh * 60 + mm
+        if (minuteKey != lastMinuteKey) {
+            lastMinuteKey = minuteKey
+            binding.tvLocalTime.text = String.format(Locale.CHINA, "%02d:%02d", hh, mm)
+        }
+        binding.tvLocalSec.text = String.format(Locale.CHINA, ":%02d", now.get(Calendar.SECOND))
 
         val date = String.format(
             Locale.CHINA, "%d年%d月%d日 星期%s",
@@ -173,6 +201,16 @@ class ClockFragment : Fragment() {
         if (date != lastDateText) {
             lastDateText = date
             binding.tvLocalDate.text = date
+        }
+    }
+
+    /** 收藏数量与搜索无结果提示：避免列表空着却没有任何反馈。 */
+    private fun updateWorldHint() {
+        binding.tvWorldCount.text = "${favZones.size} 个常用"
+        binding.tvWorldHint.text = when {
+            adapter.itemCount == 0 -> "没有匹配的城市，换个关键词试试"
+            favZones.isEmpty() -> "点按城市即可收藏，常用城市会固定在顶部"
+            else -> "★ 常用城市（已保存），点按城市可切换"
         }
     }
 
@@ -196,6 +234,10 @@ class ClockFragment : Fragment() {
         val days = binding.etDeltaDays.text.toString().toLongOrNull() ?: 0
         val hours = binding.etDeltaHours.text.toString().toLongOrNull() ?: 0
         val mins = binding.etDeltaMin.text.toString().toLongOrNull() ?: 0
+        if (days == 0L && hours == 0L && mins == 0L) {
+            Toast.makeText(requireContext(), R.string.time_calc_input_hint, Toast.LENGTH_SHORT).show()
+            return
+        }
         val sign = if (binding.rbAdd.isChecked) 1 else -1
         val totalMs = sign * ((days * 24 + hours) * 60 + mins) * 60 * 1000L
         val result = Calendar.getInstance().apply { timeInMillis = baseCal.timeInMillis + totalMs }
@@ -213,8 +255,16 @@ class ClockFragment : Fragment() {
         val (y1, m1, d1) = dateA!!
         val (y2, m2, d2) = dateB!!
         val diff = DateCalc.diffDays(y1, m1, d1, y2, m2, d2)
-        binding.tvDateDiff.text = "相差 ${kotlin.math.abs(diff)} 天（${if (diff >= 0) "B 晚于 A" else "A 晚于 B"}）"
-        Toast.makeText(requireContext(), "相差 ${kotlin.math.abs(diff)} 天", Toast.LENGTH_SHORT).show()
+        binding.tvDateDiff.text = when {
+            diff == 0L -> "同一天"
+            diff > 0L -> "相差 ${diff} 天（B 晚于 A）"
+            else -> "相差 ${-diff} 天（A 晚于 B）"
+        }
+        Toast.makeText(
+            requireContext(),
+            if (diff == 0L) "同一天" else "相差 ${kotlin.math.abs(diff)} 天",
+            Toast.LENGTH_SHORT
+        ).show()
     }
 
     override fun onDestroyView() {

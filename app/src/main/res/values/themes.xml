@@ -79,11 +79,11 @@
         <item name="iconSize">22dp</item>
     </style>
 
-    <!-- ===== 统一卡片：极克制阴影 ===== -->
+    <!-- ===== 统一卡片：hairline 描边，零阴影 ===== -->
     <style name="Widget.Suntime.Card" parent="Widget.Material3.CardView.Elevated">
-        <item name="cardCornerRadius">@dimen/radius_md</item>
+        <item name="cardCornerRadius">@dimen/radius_card</item>
         <item name="cardElevation">0dp</item>
-        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="cardBackgroundColor">@color/surface_card</item>
         <item name="strokeColor">@color/divider</item>
         <item name="strokeWidth">1dp</item>
     </style>
@@ -91,15 +91,16 @@
     <!-- 轻量分组容器：无边框、仅背景区分 -->
     <style name="Widget.Suntime.Card.Flat" parent="Widget.Suntime.Card">
         <item name="strokeWidth">0dp</item>
-        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="cardBackgroundColor">@color/surface_card</item>
     </style>
 
     <!-- ===== 文本样式 ===== -->
+    <!-- 眉标：小字号 + 明显字距，用来"分类"而不是"吸引" -->
     <style name="Text.Suntime.Section" parent="">
         <item name="android:textSize">@dimen/text_section</item>
         <item name="android:textColor">@color/text_secondary</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:letterSpacing">0.02</item>
+        <item name="android:letterSpacing">0.08</item>
     </style>
 
     <style name="Text.Suntime.Title" parent="">
@@ -107,17 +108,33 @@
         <item name="android:textColor">@color/text_primary</item>
     </style>
 
-    <!-- 分组 / 卡片标题（三页统一）：主色加粗，与"本地时间/当前位置"等次级眉标形成层级 -->
+    <!-- 卡片标题：主文字色加粗。
+         不再整页蓝色标题——蓝色只留给"选中态 / 结果数值"这类真正的强调。 -->
     <style name="Text.Suntime.Header" parent="">
         <item name="android:textSize">@dimen/text_item_title</item>
-        <item name="android:textColor">@color/primary</item>
+        <item name="android:textColor">@color/text_primary</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:letterSpacing">0.02</item>
+        <item name="android:letterSpacing">0.01</item>
     </style>
 
     <style name="Text.Suntime.Sub" parent="">
         <item name="android:textSize">@dimen/text_item_sub</item>
         <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <!-- 主视觉大数字：等宽数字，数值变化时宽度不抖 -->
+    <style name="Text.Suntime.Display" parent="">
+        <item name="android:textSize">@dimen/text_display</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">sans-serif-light</item>
+        <item name="android:letterSpacing">-0.025</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <!-- 表格数字：时间 / 经纬度 / 计时读数 -->
+    <style name="Text.Suntime.Tabular" parent="">
+        <item name="android:fontFeatureSettings">tnum</item>
     </style>
 
     <!-- 轻分割线 -->

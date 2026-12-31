@@ -60,11 +60,11 @@
             android:textColor="@color/text_primary"
             android:textSize="@dimen/text_reading" />
 
-        <!-- 操作 -->
+        <!-- 操作：开始/暂停 + 计次 + 重置 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_32"
+            android:layout_marginTop="@dimen/space_24"
             android:orientation="horizontal">
 
             <Button
@@ -72,8 +72,17 @@
                 style="@style/Widget.Suntime.Button"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/button_height"
-                android:layout_weight="1"
+                android:layout_weight="1.2"
                 android:text="@string/stopwatch_start" />
+
+            <Button
+                android:id="@+id/btnLap"
+                style="@style/Widget.Suntime.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/button_height"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/space_8"
+                android:text="@string/stopwatch_lap" />
 
             <Button
                 android:id="@+id/btnReset"
@@ -92,7 +101,25 @@
             android:gravity="center"
             android:text="@string/stopwatch_hint"
             android:textColor="@color/text_tertiary"
-            android:textSize="@dimen/text_body_sm" />
+            android:textSize="@dimen/text_caption" />
+
+        <!-- 计次列表 -->
+        <TextView
+            android:id="@+id/tvLapHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_24"
+            android:gravity="center"
+            android:text="@string/stopwatch_lap_empty"
+            android:textColor="@color/text_tertiary"
+            android:textSize="@dimen/text_caption" />
+
+        <LinearLayout
+            android:id="@+id/llLaps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:orientation="vertical" />
 
     </LinearLayout>
 </ScrollView>

@@ -24,9 +24,9 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/chip_height"
             android:layout_marginTop="@dimen/space_8"
-            android:background="@drawable/bg_group"
+            android:background="@drawable/bg_track"
             android:orientation="horizontal"
-            android:padding="2dp">
+            android:padding="3dp">
 
             <TextView
                 android:id="@+id/chipYear"
@@ -234,15 +234,16 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:paddingBottom="@dimen/space_4">
 
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="日" android:textColor="@color/text_tertiary" android:textSize="@dimen/text_micro" />
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="一" android:textColor="@color/text_tertiary" android:textSize="@dimen/text_micro" />
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="二" android:textColor="@color/text_tertiary" android:textSize="@dimen/text_micro" />
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="三" android:textColor="@color/text_tertiary" android:textSize="@dimen/text_micro" />
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="四" android:textColor="@color/text_tertiary" android:textSize="@dimen/text_micro" />
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="五" android:textColor="@color/text_tertiary" android:textSize="@dimen/text_micro" />
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="六" android:textColor="@color/text_tertiary" android:textSize="@dimen/text_micro" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="日" android:textColor="@color/text_tertiary" android:textSize="@dimen/text_micro" android:letterSpacing="0.06" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="一" android:textColor="@color/text_tertiary" android:textSize="@dimen/text_micro" android:letterSpacing="0.06" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="二" android:textColor="@color/text_tertiary" android:textSize="@dimen/text_micro" android:letterSpacing="0.06" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="三" android:textColor="@color/text_tertiary" android:textSize="@dimen/text_micro" android:letterSpacing="0.06" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="四" android:textColor="@color/text_tertiary" android:textSize="@dimen/text_micro" android:letterSpacing="0.06" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="五" android:textColor="@color/text_tertiary" android:textSize="@dimen/text_micro" android:letterSpacing="0.06" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="六" android:textColor="@color/text_tertiary" android:textSize="@dimen/text_micro" android:letterSpacing="0.06" />
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
@@ -271,60 +272,66 @@
                 android:orientation="vertical" />
         </LinearLayout>
 
-        <!-- ============ 选中日期详情（月/日视图可见）============ -->
+        <!-- ============ 选中日期详情卡片（月/日视图可见）============ -->
         <LinearLayout
             android:id="@+id/detailPanel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_12"
+            android:background="@drawable/bg_group"
             android:orientation="vertical"
-            android:paddingTop="@dimen/space_16"
-            android:paddingBottom="@dimen/space_12">
+            android:padding="@dimen/hero_padding">
 
-            <View
+            <!-- 左：大号日号；右：公历 / 农历 / 星期，形成主次 -->
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/divider" />
-
-            <!-- 主信息：大号日期数字，成为视觉中心 -->
-            <TextView
-                android:id="@+id/tvDayBig"
-                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_20"
-                android:fontFamily="sans-serif-light"
-                android:includeFontPadding="false"
-                android:letterSpacing="-0.03"
-                android:textColor="@color/text_primary"
-                android:textSize="@dimen/text_display" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <!-- 次信息：公历全称 -->
-            <TextView
-                android:id="@+id/tvGregorian"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_4"
-                android:includeFontPadding="false"
-                android:textColor="@color/text_primary"
-                android:textSize="@dimen/text_subtitle"
-                android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/tvDayBig"
+                    style="@style/Text.Suntime.Display"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/text_day_huge"
+                    android:textColor="@color/text_primary" />
 
-            <!-- 次信息：农历 · 星期（单行，避免过宽） -->
-            <TextView
-                android:id="@+id/tvLunarLine"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_4"
-                android:includeFontPadding="false"
-                android:textColor="@color/text_secondary"
-                android:textSize="@dimen/text_body_sm" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/space_16"
+                    android:orientation="vertical">
 
-            <!-- 辅助信息：干支 -->
+                    <!-- 公历全称 -->
+                    <TextView
+                        android:id="@+id/tvGregorian"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_subtitle"
+                        android:textStyle="bold" />
+
+                    <!-- 农历 · 星期（单行，节气用主色突出） -->
+                    <TextView
+                        android:id="@+id/tvLunarLine"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_8"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="@dimen/text_caption" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 辅助信息：干支 / 生肖 / 星座 -->
             <TextView
                 android:id="@+id/tvGanZhi"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_8"
+                android:layout_marginTop="@dimen/space_12"
                 android:lineSpacingExtra="3dp"
                 android:textColor="@color/text_tertiary"
                 android:textSize="@dimen/text_caption" />

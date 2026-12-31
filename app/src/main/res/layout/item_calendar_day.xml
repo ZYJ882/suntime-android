@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/calendar_cell_height">
+    android:layout_height="@dimen/calendar_cell_height"
+    android:background="?attr/selectableItemBackgroundBorderless">
 
+    <!-- 两层状态背景：选中 = 实心圆；今天（未选中） = 主色描边环 -->
     <TextView
         android:id="@+id/tvDayBg"
         android:layout_width="@dimen/calendar_dot"
@@ -22,6 +24,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:includeFontPadding="false"
+            android:fontFeatureSettings="tnum"
             android:textColor="@color/text_primary"
             android:textSize="@dimen/text_body_lg" />
 
@@ -29,8 +32,9 @@
             android:id="@+id/tvLunarNum"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="1dp"
+            android:layout_marginTop="2dp"
             android:includeFontPadding="false"
+            android:maxLines="1"
             android:textColor="@color/text_tertiary"
             android:textSize="@dimen/text_week" />
     </LinearLayout>

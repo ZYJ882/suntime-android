@@ -71,25 +71,31 @@ class CalendarDayAdapter(
         holder.num.text = c.day.toString()
         holder.lunar.text = l.term ?: l.dayCn
 
-        // 数字颜色：选中 -> onPrimary；非本月 -> 弱化；其余正常
-        holder.num.setTextColor(
-            when {
-                c.isSelected -> onPrimary
-                !c.inMonth -> textTertiary
-                else -> textPrimary
+        // 三态着色：选中（实心底）/ 今天（描边环）/ 普通
+        when {
+            c.isSelected -> {
+                holder.num.setTextColor(onPrimary)
+                holder.lunar.setTextColor(onPrimary)
             }
-        )
-        // 农历小字：选中 -> onPrimary；节气 -> Primary；其余弱化
-        holder.lunar.setTextColor(
-            when {
-                c.isSelected -> onPrimary
-                l.term != null -> primary
-                else -> textTertiary
+            c.isToday -> {
+                holder.num.setTextColor(primary)
+                holder.lunar.setTextColor(primary)
             }
-        )
-        holder.lunar.alpha = if (c.isSelected) 0.85f else 1f
+            else -> {
+                holder.num.setTextColor(textPrimary)
+                holder.lunar.setTextColor(if (l.term != null) primary else textTertiary)
+            }
+        }
 
-        // 背景：选中 -> 实心圆；今天 -> 浅色圆；其余隐藏
+        // 非本月：整体淡化而不是只换灰，补位日期自然退到背景里
+        holder.num.alpha = if (c.inMonth) 1f else 0.30f
+        holder.lunar.alpha = when {
+            !c.inMonth -> 0.22f
+            c.isSelected -> 0.85f
+            else -> 1f
+        }
+
+        // 背景：选中 -> 实心圆；今天 -> 主色描边环；其余隐藏
         val state = when {
             c.isSelected -> VH.STATE_SELECTED
             c.isToday -> VH.STATE_TODAY

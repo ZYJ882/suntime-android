@@ -6,6 +6,8 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <!-- 逆地理编码（经纬度 → 具体地址）需要联网 -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 计时结束时的震动提示 -->
+    <uses-permission android:name="android.permission.VIBRATE" />
 
     <application
         android:name=".SuntimeApp"

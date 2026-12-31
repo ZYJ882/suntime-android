@@ -82,40 +82,54 @@
                     android:layout_height="wrap_content"
                     android:text="@string/settings_theme" />
 
-                <RadioGroup
-                    android:id="@+id/rgTheme"
+                <!-- 主题：三段式分段栏，点选即生效 -->
+                <LinearLayout
+                    android:id="@+id/segTheme"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/chip_height"
+                    android:layout_marginTop="@dimen/space_12"
+                    android:background="@drawable/bg_track"
+                    android:orientation="horizontal"
+                    android:padding="3dp">
+
+                    <TextView
+                        android:id="@+id/chipThemeSystem"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="@string/settings_theme_system"
+                        android:textSize="@dimen/text_body_sm" />
+
+                    <TextView
+                        android:id="@+id/chipThemeLight"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="@string/settings_theme_light"
+                        android:textSize="@dimen/text_body_sm" />
+
+                    <TextView
+                        android:id="@+id/chipThemeDark"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="@string/settings_theme_dark"
+                        android:textSize="@dimen/text_body_sm" />
+                </LinearLayout>
+
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_8"
-                    android:orientation="vertical">
-
-                    <RadioButton
-                        android:id="@+id/rbThemeSystem"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:paddingVertical="@dimen/space_8"
-                        android:text="@string/settings_theme_system"
-                        android:textColor="@color/text_primary"
-                        android:textSize="@dimen/text_body_sm" />
-
-                    <RadioButton
-                        android:id="@+id/rbThemeLight"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:paddingVertical="@dimen/space_8"
-                        android:text="@string/settings_theme_light"
-                        android:textColor="@color/text_primary"
-                        android:textSize="@dimen/text_body_sm" />
-
-                    <RadioButton
-                        android:id="@+id/rbThemeDark"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:paddingVertical="@dimen/space_8"
-                        android:text="@string/settings_theme_dark"
-                        android:textColor="@color/text_primary"
-                        android:textSize="@dimen/text_body_sm" />
-                </RadioGroup>
+                    android:text="切换后立即生效，无需保存"
+                    style="@style/Text.Suntime.Sub"
+                    android:textColor="@color/text_tertiary" />
             </LinearLayout>
 
             <!-- 逆地理 API -->

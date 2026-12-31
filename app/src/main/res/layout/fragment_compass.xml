@@ -19,7 +19,7 @@
         android:maxWidth="@dimen/content_max_width"
         android:layout_gravity="center_horizontal">
 
-        <!-- ============ 指南盘（上提，消除下方空白）============ -->
+        <!-- ============ 指南盘 ============ -->
         <com.example.suntime.view.CompassView
             android:id="@+id/compassView"
             android:layout_width="@dimen/compass_size"
@@ -29,6 +29,7 @@
         <!-- ============ 核心读数 ============ -->
         <TextView
             android:id="@+id/tvHeading"
+            style="@style/Text.Suntime.Tabular"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_8"
@@ -44,111 +45,144 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_4"
+            android:letterSpacing="0.04"
             android:text="北 N"
             android:textColor="@color/text_secondary"
             android:textSize="@dimen/text_body_sm" />
 
-        <!-- ============ 分隔 ============ -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="@dimen/space_24"
-            android:background="@color/divider" />
-
-        <!-- ============ 当前位置（紧跟读数，不再沉底）============ -->
+        <!-- 低精度时的独立提示：不再挤在方位文字后面 -->
         <TextView
-            android:layout_width="match_parent"
+            android:id="@+id/tvCalibTip"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_16"
-            android:text="当前位置"
-            style="@style/Text.Suntime.Section" />
+            android:layout_marginTop="@dimen/space_8"
+            android:background="@drawable/bg_search"
+            android:paddingStart="@dimen/space_12"
+            android:paddingEnd="@dimen/space_12"
+            android:paddingTop="@dimen/space_4"
+            android:paddingBottom="@dimen/space_4"
+            android:text="传感器精度低 · 请在空中画 8 字校准"
+            android:textColor="@color/primary"
+            android:textSize="@dimen/text_caption"
+            android:visibility="gone" />
 
+        <!-- ============ 定位卡 ============ -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_8"
-            android:orientation="horizontal">
+            android:layout_marginTop="@dimen/space_20"
+            android:background="@drawable/bg_group"
+            android:orientation="vertical"
+            android:padding="@dimen/space_16">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="当前位置"
+                style="@style/Text.Suntime.Section" />
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:layout_marginTop="@dimen/space_12"
+                android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="纬度"
-                    style="@style/Text.Suntime.Sub" />
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvLat"
-                    android:layout_width="wrap_content"
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="纬度"
+                        style="@style/Text.Suntime.Sub" />
+
+                    <TextView
+                        android:id="@+id/tvLat"
+                        style="@style/Text.Suntime.Tabular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_4"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="--"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_value" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/space_16"
+                    android:layout_marginEnd="@dimen/space_16"
+                    android:background="@color/divider" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_4"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="--"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/text_value" />
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="经度"
+                        style="@style/Text.Suntime.Sub" />
+
+                    <TextView
+                        android:id="@+id/tvLng"
+                        style="@style/Text.Suntime.Tabular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_4"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="--"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_value" />
+                </LinearLayout>
             </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="0dp"
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/space_16"
+                android:background="@color/divider" />
+
+            <Button
+                android:id="@+id/btnLocate"
+                style="@style/Widget.Suntime.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:layout_marginTop="@dimen/space_16"
+                android:text="获取当前位置" />
+
+            <TextView
+                android:id="@+id/tvAccuracy"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:layout_marginTop="@dimen/space_12"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_caption" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="经度"
-                    style="@style/Text.Suntime.Sub" />
+            <TextView
+                android:id="@+id/tvAddress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:minLines="2"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_body_sm"
+                android:lineSpacingExtra="3dp" />
 
-                <TextView
-                    android:id="@+id/tvLng"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_4"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="--"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/text_value" />
-            </LinearLayout>
+            <TextView
+                android:id="@+id/tvAddressSource"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:textColor="@color/text_tertiary"
+                android:textSize="@dimen/text_caption" />
         </LinearLayout>
-
-        <Button
-            android:id="@+id/btnLocate"
-            style="@style/Widget.Suntime.Button.Outlined"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/button_height"
-            android:layout_marginTop="@dimen/space_16"
-            android:text="获取当前位置" />
-
-        <TextView
-            android:id="@+id/tvAccuracy"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_8"
-            android:textColor="@color/text_secondary"
-            android:textSize="@dimen/text_caption" />
-
-        <TextView
-            android:id="@+id/tvAddress"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_8"
-            android:minLines="2"
-            android:textColor="@color/text_primary"
-            android:textSize="@dimen/text_body_sm"
-            android:lineSpacingExtra="2dp" />
-
-        <TextView
-            android:id="@+id/tvAddressSource"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_4"
-            android:textColor="@color/text_secondary"
-            android:textSize="@dimen/text_caption" />
 
     </LinearLayout>
 </ScrollView>
